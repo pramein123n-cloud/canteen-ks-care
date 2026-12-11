@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CANTEEN Ks CARE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f0f8f1;
+  color: #244c36;
+  font-family: 'Noto Sans Thai', sans-serif;
+}
+
+header {
+  background: linear-gradient(135deg,#247b50,#67b982);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  border-radius: 0 0 28px 28px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+header p {
+  margin: 5px 0 0;
+}
+
+.container {
+  width: 92%;
+  max-width: 650px;
+  margin: 22px auto;
+}
+
+.card {
+  background: white;
+  padding: 23px;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px #1e68451a;
+  margin-bottom: 18px;
+}
+
+h2 {
+  color: #27774d;
+  margin-top: 0;
+}
+
+h3 {
+  color: #27774d;
+}
+
+.hidden {
+  display: none !important;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: 600;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5e8d9;
+  border-radius: 12px;
+  font: inherit;
+  background: #fbfffc;
+  color: #244c36;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #278653;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 18px;
+}
+
+.secondary {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #278653;
+  border-radius: 14px;
+  background: white;
+  color: #278653;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.primary:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.welcome {
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.logo {
+  font-size: 65px;
+  margin-bottom: 8px;
+}
+
+.rating-box {
+  padding: 14px 0;
+  border-bottom: 1px solid #e7f0e9;
+}
+
+.stars {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.star {
+  border: 0;
+  background: #edf5ee;
+  color: #a5b6a8;
+  border-radius: 10px;
+  width: 45px;
+  height: 42px;
+  font-size: 23px;
+}
+
+.star.active {
+  color: #f2b629;
+  background: #fff5d9;
+}
+
+.info {
+  background: #e9f7ec;
+  border-radius: 13px;
+  padding: 13px;
+  margin: 12px 0;
+}
+
+.stat {
+  background: #eff8f0;
+  border-radius: 14px;
+  padding: 15px;
+  margin: 10px 0;
+}
+
+.stat strong {
+  font-size: 23px;
+  color: #278653;
+}
+
+.shop-row {
+  padding: 12px;
+  border-bottom: 1px solid #e5eee7;
+}
+
+footer {
+  text-align: center;
+  color: #7b9984;
+  padding: 20px;
+  font-size: 12px;
+}
+
+#status {
+  text-align: center;
+  color: #27774d;
+  margin-top: 12px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>CANTEEN Ks CARE</h1>
+  <p>ระบบประเมินคุณภาพอาหารโรงอาหาร</p>
+  <p>โรงเรียนเกาะสมุย</p>
+</header>
+
+<main class="container">
+
+<!-- หน้าแรก -->
+<section id="welcome" class="card welcome">
+  <div class="logo">🍀</div>
+  <h2>CANTEEN Ks CARE</h2>
+  <p>ร่วมแสดงความคิดเห็นเพื่อพัฒนาอาหารในโรงอาหารของเรา</p>
+  <button class="primary" id="startBtn">เริ่มประเมินอาหาร</button>
+</section>
+
+<!-- ข้อมูลผู้ประเมิน -->
+<section id="profile" class="card hidden">
+  <h2>ข้อมูลผู้ประเมิน</h2>
+
+  <label for="gender">เพศ</label>
+  <select id="gender">
+    <option value="">เลือกเพศ</option>
+    <option value="ชาย">ชาย</option>
+    <option value="หญิง">หญิง</option>
+  </select>
+
+  <label for="type">ประเภทผู้ประเมิน</label>
+  <select id="type">
+    <option value="">เลือกประเภท</option>
+    <option value="บุคลากร">บุคลากร</option>
+    <option value="นักเรียน ม.ต้น">นักเรียน ม.ต้น</option>
+    <option value="นักเรียน ม.ปลาย">นักเรียน ม.ปลาย</option>
+  </select>
+
+  <button class="primary" id="profileNext">เริ่มทำแบบประเมิน</button>
+</section>
+
+<!-- แบบประเมิน -->
+<section id="evaluation" class="card hidden">
+  <h2 id="categoryTitle">ประเมินอาหาร</h2>
+
+  <div class="info">
+    กรุณาเลือกร้านและให้คะแนนตามความพึงพอใจ
+  </div>
+
+  <label for="shop">เลือกร้านอาหาร</label>
+  <select id="shop">
+    <option value="">เลือกร้านอาหาร</option>
+  </select>
+
+  <div id="ratingArea"></div>
+
+  <label for="comment">ความคิดเห็นเพิ่มเติม</label>
+  <textarea id="comment" placeholder="เขียนความคิดเห็นเพิ่มเติม..."></textarea>
+
+  <label for="photo">แนบรูปภาพ (ไม่เกิน 2 MB)</label>
+  <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+
+  <button class="primary" id="saveCategory">บันทึกและไปต่อ</button>
+</section>
+
+<!-- หน้ายืนยันหมวด -->
+<section id="continue" class="card hidden">
+  <h2>บันทึกการประเมินหมวดนี้แล้ว</h2>
+  <p>คุณต้องการประเมินหมวดอาหารต่อไปหรือไม่?</p>
+  <button class="primary" id="nextCategory">ประเมินหมวดถัดไป</button>
+  <button class="secondary" id="finish">สิ้นสุดการประเมิน</button>
+</section>
+
+<!-- หน้าสรุป -->
+<section id="result" class="card hidden">
+  <h2>สรุปผลการประเมิน</h2>
+  <p id="status">กำลังเตรียมข้อมูล...</p>
+  <div id="summary"></div>
+
+  <button class="primary" id="refresh">🔄 รีเฟรชข้อมูล</button>
+  <button class="secondary" id="home">กลับหน้าแรก</button>
+</section>
+
+</main>
+
+<footer>
+  CANTEEN Ks CARE | โรงเรียนเกาะสมุย
+</footer>
+
+<iframe name="submitFrame" id="submitFrame" class="hidden"></iframe>
+
+<script>
+// =====================================
+// ตั้งค่าเชื่อมต่อ Apps Script
+// =====================================
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbyH4vN5AC9eQCHkDhC4Cvfj5gyVsRbTsJr2ClP-puDQ3SSdkBbW8IAd3i6s1sBH6ca_4A/exec';
+
+// =====================================
+// รายชื่อร้านตามหมวด
+// =====================================
+
+const categories = [
+  'อาหารคาว',
+  'ของหวาน',
+  'ของทานเล่น'
+];
+
+const shopsByCategory = {
+  'อาหารคาว': [
+    'ป้าเยาว์',
+    'ป้าเล็ก',
+    'ป้าน้อย',
+    'ป้าดาว (ข้าวมันไก่)',
+    'ข้าวอิลสาม',
+    'ชาบู'
+  ],
+  'ของหวาน': [
+    'ไอศกรีมร้านป้าดาวเรือง'
+  ],
+  'ของทานเล่น': [
+    'น้ำร้านจุฬาสโตร์',
+    'ร้านลูกชิ้น',
+    'ร้านโตเกียว'
+  ]
+};
+
+const criteria = [
+  'รสชาติและคุณภาพอาหาร',
+  'ความสะอาดและสุขอนามัย',
+  'ปริมาณและความเหมาะสม',
+  'การบริการและความสุภาพ'
+];
+
+let categoryIndex = 0;
+let profile = {};
+let evaluations = [];
+let scores = [0,0,0,0];
+let saving = false;
+
+const $ = id => document.getElementById(id);
+
+// =====================================
+// เปลี่ยนหน้า
+// =====================================
+
+function show(id) {
+  [
+    'welcome',
+    'profile',
+    'evaluation',
+    'continue',
+    'result'
+  ].forEach(page => $(page).classList.add('hidden'));
+
+  $(id).classList.remove('hidden');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// =====================================
+// หน้าแรก
+// =====================================
+
+$('startBtn').addEventListener('click', () => {
+  show('profile');
+
+  if ('speechSynthesis' in window) {
+    const speech = new SpeechSynthesisUtterance(
+      'ยินดีต้อนรับสู่ระบบประเมินอาหารโรงอาหาร'
+    );
+    speech.lang = 'th-TH';
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(speech);
+  }
+});
+
+// =====================================
+// ข้อมูลผู้ประเมิน
+// =====================================
+
+$('profileNext').addEventListener('click', () => {
+  const gender = $('gender').value;
+  const type = $('type').value;
+
+  if (!gender || !type) {
+    alert('กรุณาเลือกข้อมูลให้ครบ');
+    return;
+  }
+
+  profile = {gender,type};
+  evaluations = [];
+  categoryIndex = 0;
+
+  renderCategory();
+});
+
+// =====================================
+// สร้างแบบประเมิน
+// =====================================
+
+function renderCategory() {
+  scores = [0,0,0,0];
+
+  const category = categories[categoryIndex];
+
+  $('categoryTitle').textContent =
+    'ประเมิน' + category;
+
+  $('comment').value = '';
+  $('photo').value = '';
+
+  const shopSelect = $('shop');
+
+  shopSelect.innerHTML =
+    '<option value="">เลือกร้านอาหาร</option>';
+
+  (shopsByCategory[category] || []).forEach(name => {
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = name;
+    shopSelect.appendChild(option);
+  });
+
+  const ratingArea = $('ratingArea');
+  ratingArea.innerHTML = '';
+
+  criteria.forEach((name,index) => {
+    const box = document.createElement('div');
+    box.className = 'rating-box';
+
+    const label = document.createElement('label');
+    label.textContent = name;
+
+    const stars = document.createElement('div');
+    stars.className = 'stars';
+
+    for (let n=1;n<=5;n++) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'star';
+      button.textContent = '★';
+
+      button.addEventListener('click', () => {
+        scores[index] = n;
+
+        [...stars.children].forEach((star,i) => {
+          star.classList.toggle('active',i<n);
+        });
+      });
+
+      stars.appendChild(button);
+    }
+
+    box.appendChild(label);
+    box.appendChild(stars);
+    ratingArea.appendChild(box);
+  });
+
+  show('evaluation');
+}
+
+// =====================================
+// บันทึกแบบประเมินแต่ละหมวด
+// =====================================
+
+$('saveCategory').addEventListener('click', async () => {
+  const shop = $('shop').value;
+
+  if (!shop) {
+    alert('กรุณาเลือกร้านอาหาร');
+    return;
+  }
+
+  if (scores.some(score => score===0)) {
+    alert('กรุณาให้คะแนนครบทั้ง 4 ด้าน');
+    return;
+  }
+
+  const file = $('photo').files[0];
+
+  if (file && file.size > 2*1024*1024) {
+    alert('รูปภาพต้องไม่เกิน 2 MB');
+    return;
+  }
+
+  if (file && !['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    alert('รองรับ JPG, PNG และ WEBP เท่านั้น');
+    return;
+  }
+
+  let photo = null;
+
+  if (file) {
+    try {
+      photo = await new Promise((resolve,reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    } catch(error) {
+      alert('อ่านรูปภาพไม่สำเร็จ');
+      return;
+    }
+  }
+
+  evaluations.push({
+    category: categories[categoryIndex],
+    shop,
+    scores:[...scores],
+    comment:$('comment').value,
+    photo
+  });
+
+  show('continue');
+});
+
+// =====================================
+// หมวดถัดไป
+// =====================================
+
+$('nextCategory').addEventListener('click', () => {
+  if (categoryIndex < categories.length-1) {
+    categoryIndex++;
+    renderCategory();
+  } else {
+    finishSubmission();
+  }
+});
+
+$('finish').addEventListener('click',finishSubmission);
+
+// =====================================
+// ส่งข้อมูลไป Apps Script
+// =====================================
+
+function finishSubmission() {
+  if (saving) return;
+
+  if (!evaluations.length) {
+    alert('กรุณาประเมินอย่างน้อย 1 รายการ');
+    return;
+  }
+
+  saving = true;
+
+  $('status').textContent =
+    'กำลังส่งข้อมูล กรุณารอสักครู่...';
+
+  $('summary').textContent = '';
+
+  show('result');
+
+  const frame = $('submitFrame');
+
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = API_URL;
+  form.target = 'submitFrame';
+
+  const input = document.createElement('input');
+  input.type = 'hidden';
+  input.name = 'payload';
+  input.value = JSON.stringify({
+    profile,
+    evaluations
+  });
+
+  form.appendChild(input);
+  document.body.appendChild(form);
+
+  let completed = false;
+
+  const timeout = setTimeout(() => {
+    if (!completed) {
+      completed = true;
+      saving = false;
+      $('status').textContent =
+        'ยังไม่ได้รับการยืนยันผล กรุณาตรวจสอบ Google Sheets ก่อนส่งซ้ำ';
+      form.remove();
+    }
+  },30000);
+
+  frame.onload = () => {
+    if (completed) return;
+
+    completed = true;
+    clearTimeout(timeout);
+    saving = false;
+
+    $('status').textContent =
+      'ได้รับการตอบกลับจากระบบแล้ว กรุณาตรวจสอบข้อมูลใน Google Sheets';
+
+    form.remove();
+    refreshData();
+  };
+
+  form.submit();
+}
+
+// =====================================
+// โหลดสรุปผล
+// =====================================
+
+function refreshData() {
+  $('summary').textContent = 'กำลังโหลดข้อมูล...';
+
+  const callback = 'canteenCallback' + Date.now();
+
+  window[callback] = data => {
+    delete window[callback];
+
+    const summary = $('summary');
+    summary.innerHTML = '';
+
+    function add(tag,text) {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      summary.appendChild(element);
+    }
+
+    add('h3','ภาพรวมการประเมิน');
+
+    const total = document.createElement('div');
+    total.className = 'stat';
+    total.innerHTML =
+      '<div>จำนวนผู้ประเมิน</div><strong>' +
+      Number(data.total || 0) +
+      ' คน</strong>';
+    summary.appendChild(total);
+
+    const average = document.createElement('div');
+    average.className = 'stat';
+    average.innerHTML =
+      '<div>คะแนนเฉลี่ยรวม</div><strong>' +
+      Number(data.average || 0).toFixed(2) +
+      ' / 5</strong>';
+    summary.appendChild(average);
+
+    add('h3','ข้อมูลเพศผู้ประเมิน');
+    add('p','ชาย: '+(data.genders['ชาย']||0)+' คน');
+    add('p','หญิง: '+(data.genders['หญิง']||0)+' คน');
+
+    add('h3','ประเภทผู้ประเมิน');
+
+    Object.keys(data.types).forEach(type => {
+      add('p',type+': '+data.types[type]+' คน');
+    });
+
+    add('h3','คะแนนเฉลี่ยแยกตามร้าน');
+
+    if (!data.shops || !data.shops.length) {
+      add('p','ยังไม่มีข้อมูลการประเมิน');
+    } else {
+      data.shops.forEach(shop => {
+        const row = document.createElement('div');
+        row.className = 'shop-row';
+        row.textContent =
+          shop.name+' : '+Number(shop.average).toFixed(2)+' / 5 คะแนน';
+        summary.appendChild(row);
+      });
+    }
+  };
+
+  const script = document.createElement('script');
+
+  script.src =
+    API_URL+'?action=summary&callback='+callback;
+
+  script.onerror = () => {
+    delete window[callback];
+    $('summary').textContent =
+      'ไม่สามารถโหลดข้อมูลได้ กรุณาตรวจสอบการเชื่อมต่อ';
+    script.remove();
+  };
+
+  document.body.appendChild(script);
+}
+
+// =====================================
+// ปุ่มรีเฟรช
+// =====================================
+
+$('refresh').addEventListener('click',refreshData);
+
+// =====================================
+// กลับหน้าแรก
+// =====================================
+
+$('home').addEventListener('click',() => {
+  if (saving) return;
+
+  profile = {};
+  evaluations = [];
+  categoryIndex = 0;
+
+  $('gender').value = '';
+  $('type').value = '';
+  $('status').textContent = '';
+
+  show('welcome');
+});
+
+// =====================================
+// รีเฟรชอัตโนมัติทุก 60 วินาที
+// =====================================
+
+setInterval(() => {
+  if (!$('result').classList.contains('hidden') && !saving) {
+    refreshData();
+  }
+},60000);
+
+</script>
+
+</body>
+</html>
